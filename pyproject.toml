@@ -1,0 +1,43 @@
+[project]
+name = "production-rag-assistant"
+version = "0.1.0"
+description = "Production-grade document-aware RAG assistant with FastAPI, LangGraph, Gemini, Chroma, evaluation, and observability."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.8.0",
+  "python-multipart>=0.0.9",
+  "langchain>=0.2.11",
+  "langgraph>=0.2.0",
+  "langchain-google-genai>=1.0.8",
+  "chromadb>=0.5.5",
+  "pypdf>=4.3.1",
+  "python-docx>=1.1.2",
+  "beautifulsoup4>=4.12.3",
+  "httpx>=0.27.0",
+  "sentence-transformers>=3.0.1",
+  "numpy>=1.26.4"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.23.8",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
